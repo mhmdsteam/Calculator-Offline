@@ -1,0 +1,70 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: dark;
+  --text: #f7f8ff;
+  --muted: #929bb8;
+  --blue: #078ff5;
+  --purple: #a52bfa;
+}
+body {
+  min-height: 100vh; margin: 0; padding: 24px 12px;
+  display: grid; place-items: center; overflow-x: hidden;
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 4% 12%, rgba(0,130,255,.24), transparent 32%),
+    radial-gradient(ellipse at 96% 86%, rgba(111,32,255,.25), transparent 34%),
+    linear-gradient(135deg, #030817, #080d20 55%, #07091a);
+}
+.calculator {
+  position: relative; width: min(100%, 620px); padding: 23px;
+  border: 1px solid transparent; border-radius: 28px;
+  background: linear-gradient(145deg, rgba(13,23,48,.98), rgba(7,12,29,.99)) padding-box,
+              linear-gradient(125deg, #00c8ff, #236fff 48%, #b43cff) border-box;
+  box-shadow: 0 28px 85px rgba(0,0,0,.58), 0 0 38px rgba(28,117,255,.14);
+}
+.calculator-header { display:flex; align-items:center; justify-content:center; gap:15px; margin:2px 0 20px; }
+.brand-icon { width:48px; height:59px; flex:0 0 auto; padding:7px; border:3px solid #dceaff; border-radius:11px; box-shadow:0 0 14px rgba(0,174,255,.28); }
+.brand-screen { display:block; height:9px; margin-bottom:6px; border-radius:3px; background:linear-gradient(90deg,#bceaff,#428eff); }
+.brand-dots { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
+.brand-dots i { height:8px; border-radius:2px; background:#08a9f4; }
+.brand-dots i:nth-child(3n) { background:#8d48f5; }
+.brand-copy h1 { margin:0; direction:ltr; text-align:left; white-space:nowrap; font-size:clamp(22px,4vw,30px); font-weight:800; letter-spacing:-1px; }
+.brand-copy h1 span { background:linear-gradient(90deg,#08c8ff,#a94bff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.brand-copy p { margin:6px 0 0; color:#a3aecb; text-align:center; direction:ltr; font-size:11px; letter-spacing:.25px; }
+.display {
+  min-height:135px; margin-bottom:14px; padding:15px 19px;
+  display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-end;
+  border:2px solid transparent; border-radius:18px;
+  background:linear-gradient(145deg,#071126,#050a19) padding-box,
+             linear-gradient(110deg,#008fff,#8e3cff) border-box;
+  box-shadow:inset 0 8px 24px rgba(0,0,0,.22); direction:ltr; overflow:hidden; position:relative;
+}
+.mode-label { position:absolute; top:12px; left:15px; color:#35bdff; font-size:11px; font-weight:800; letter-spacing:1px; }
+.expression { width:100%; min-height:24px; color:#8994b3; text-align:right; font-size:15px; overflow-wrap:anywhere; }
+.display-value { width:100%; color:#fff; text-align:right; font-size:clamp(35px,8vw,52px); font-weight:400; line-height:1.15; overflow-wrap:anywhere; }
+.keypad { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; direction:ltr; }
+.key {
+  min-width:0; height:57px; border:1px solid rgba(190,204,255,.16); border-radius:13px;
+  color:#f7f8ff; font:inherit; font-size:20px; font-weight:650; cursor:pointer;
+  background:linear-gradient(145deg,#293149,#171e32);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 12px rgba(0,0,0,.16);
+  transition:transform .12s ease,filter .12s ease;
+}
+.key:hover { filter:brightness(1.2); }
+.key:active { transform:scale(.96); }
+.key.utility { color:#d5def6; background:linear-gradient(145deg,#303b58,#1a2540); font-size:16px; }
+.key.function { color:#8edaff; border-color:rgba(0,174,255,.2); background:linear-gradient(145deg,#172e4d,#101b35); font-size:17px; }\n.key.operator { color:#fff; border-color:rgba(0,178,255,.45); background:linear-gradient(145deg,#08a9f7,#075be0); font-size:26px; }
+.key.constant { color:#d6a5ff; background:linear-gradient(145deg,#33244f,#1d1938); }
+.key.number { font-size:22px; }
+.key.equals { grid-column:1 / -1; height:58px; border:0; background:linear-gradient(115deg,#d33cf2,#7226f5); font-size:27px; box-shadow:0 8px 22px rgba(148,48,255,.28); }
+.key.zero { grid-column:span 2; }
+.hint { margin:15px 2px 0; color:#8491b2; text-align:center; font-size:11px; line-height:1.7; }
+@media (max-width:480px) {
+  .calculator { padding:15px; border-radius:22px; }
+  .keypad { gap:6px; }
+  .key { height:52px; border-radius:11px; font-size:17px; }
+  .key.function { font-size:15px; }
+  .display { min-height:120px; }
+}
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition-duration:.01ms!important; } }

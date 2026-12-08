@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Scientific Calculator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="calculator">
+    <header class="calculator-header">
+      <div class="brand-icon" aria-hidden="true">
+        <span class="brand-screen"></span>
+        <span class="brand-dots"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="brand-copy">
+        <h1>Smart <span>Calculator</span></h1>
+        <p>Scientific Edition · Simple. Fast. Powerful.</p>
+      </div>
+    </header>
+
+    <section class="display" aria-live="polite">
+      <div id="modeLabel" class="mode-label">DEG</div>
+      <div id="expression" class="expression"></div>
+      <div id="displayValue" class="display-value">0</div>
+    </section>
+
+    <section class="keypad" aria-label="کلیدهای ماشین حساب علمی">
+      <!-- ردیف کنترل -->
+      <button class="key utility" data-action="clear">AC</button>
+      <button class="key utility" data-action="backspace" aria-label="حذف آخرین رقم">⌫</button>
+      <button class="key utility" data-insert="(">(</button>
+      <button class="key utility" data-insert=")">)</button>
+
+      <!-- توابع علمی -->
+      <button class="key function" data-function="sin">sin</button>
+      <button class="key function" data-function="cos">cos</button>
+      <button class="key function" data-function="tan">tan</button>
+      <button class="key function" data-function="log">log</button>
+
+      <button class="key function" data-function="ln">ln</button>
+      <button class="key function" data-function="sqrt">√</button>
+      <button class="key function" data-insert="^2">x²</button>
+      <button class="key function" data-insert="^">xʸ</button>
+
+      <button class="key constant" data-insert="π">π</button>
+      <button class="key constant" data-insert="e">e</button>
+      <button class="key function" data-insert="!">x!</button>
+      <button class="key utility" data-action="toggle-angle">DEG</button>
+
+      <!-- صفحه‌کلید عددی با چیدمان استاندارد ماشین‌حساب -->
+      <button class="key number" data-digit="7">7</button>
+      <button class="key number" data-digit="8">8</button>
+      <button class="key number" data-digit="9">9</button>
+      <button class="key operator" data-insert="÷">÷</button>
+
+      <button class="key number" data-digit="4">4</button>
+      <button class="key number" data-digit="5">5</button>
+      <button class="key number" data-digit="6">6</button>
+      <button class="key operator" data-insert="×">×</button>
+
+      <button class="key number" data-digit="1">1</button>
+      <button class="key number" data-digit="2">2</button>
+      <button class="key number" data-digit="3">3</button>
+      <button class="key operator" data-insert="-">−</button>
+
+      <button class="key number zero" data-digit="0">0</button>
+      <button class="key number" data-action="decimal">.</button>
+      <button class="key operator" data-insert="+">+</button>
+
+      <button class="key equals" data-action="equals">=</button>
+    </section>
+    <p class="hint">اعداد با چیدمان استاندارد · توابع علمی در ردیف‌های بالا</p>
+  </main>
+
+  <script src="js/calculator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
